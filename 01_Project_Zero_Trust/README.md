@@ -243,7 +243,7 @@ Key outcomes include:
 
 ---
 
-## Interview Talking Points
+## Key Project Highlights
 
 ### Challenge
 
