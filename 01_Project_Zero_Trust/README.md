@@ -1,4 +1,4 @@
-# Project 1 - Zero Trust & Conditional Access Using Microsoft Entra ID
+ # Project 1 - Zero Trust & Conditional Access Using Microsoft Entra ID
 
 ## Overview
 
@@ -126,7 +126,7 @@ Benefits include:
 
 ### CA-Require-MFA-AllUsers
 
-Configured to require Multi-Factor Authentication for all users accessing cloud resources.
+Configured in Report-Only mode to evaluate a proposed Multi-Factor Authentication requirement for users accessing cloud resources.
 
 Policy settings:
 
@@ -139,7 +139,7 @@ Policy settings:
 
 ### CA-Protect-Cloud-Admins
 
-Configured to provide additional protection for privileged administrative users.
+Configured in Report-Only mode to evaluate an additional MFA requirement for members of the Cloud-Admins security group.
 
 Policy settings:
 
@@ -152,7 +152,7 @@ Policy settings:
 
 ## Security Benefits
 
-The implementation provides:
+The proposed Zero Trust security controls are designed to provide the following benefits when appropriately validated and enforced:
 
 - Centralized identity security controls
 - Stronger user authentication
@@ -165,17 +165,16 @@ The implementation provides:
 
 ## Project Outcomes
 
-Successfully implemented Zero Trust identity security controls using Microsoft Entra ID.
+Successfully configured and documented Zero Trust identity security controls in a simulated Microsoft Entra ID environment, including Conditional Access policies maintained in Report-Only mode.
 
 Key outcomes include:
 
 - Created and managed enterprise identities
 - Established Group-Based Access Control (GBAC)
-- Implemented modern authentication methods
-- Strengthened authentication using MFA
+- Reviewed modern authentication methods and MFA configuration to support stronger identity verification
 - Configured Conditional Access policies
-- Protected privileged administrator accounts
-- Improved overall identity security posture
+- Configured a Report-Only Conditional Access policy designed to strengthen privileged administrator protection
+- Documented a Zero Trust identity security approach designed to improve the organization's security posture.
 
 ---
 
@@ -251,7 +250,7 @@ Contoso Corporation required stronger identity protection controls for employees
 
 ### Solution
 
-Implemented Microsoft Entra ID security controls including:
+Configured and reviewed Microsoft Entra ID security capabilities, including:
 
 - Enterprise user management
 - Security groups
@@ -262,7 +261,55 @@ Implemented Microsoft Entra ID security controls including:
 
 ### Result
 
-Established a Zero Trust identity security model that strengthened access controls, improved identity protection, and reduced the risk of unauthorized access.
+Established a simulated Zero Trust identity security framework using Microsoft Entra ID, demonstrating enterprise identity management, security group administration, authentication methods, and Conditional Access policy configuration. The policies remained in Report-Only mode to support evaluation before enforcement.
+
+---
+
+## Production Considerations
+
+While this project demonstrates the configuration of Zero Trust identity security controls in a simulated Microsoft Entra ID environment, implementing these controls in production would require additional planning, validation, and ongoing monitoring.
+
+### 1. Pilot Testing
+
+Before enforcing Conditional Access policies across an organization, I would begin with a small pilot group representing different departments and access requirements.
+
+This would help identify potential authentication issues, application compatibility concerns, and unexpected access restrictions before expanding the policies to additional users.
+
+### 2. Conditional Access Validation
+
+The Conditional Access policies configured in this lab were maintained in Report-Only mode.
+
+In a production environment, I would review Conditional Access evaluation results and sign-in logs to verify that policies apply to the intended users and applications.
+
+After successful validation, I would gradually enable the appropriate policies while monitoring their impact on user authentication.
+
+### 3. Multi-Factor Authentication (MFA) Enforcement
+
+Before enforcing MFA requirements, I would verify that users have registered appropriate authentication methods, such as Microsoft Authenticator.
+
+I would also communicate the authentication requirements to employees and provide support during registration.
+
+MFA enforcement would be introduced gradually to minimize disruption while strengthening identity security.
+
+### 4. Emergency Administrator Access
+
+I would establish dedicated emergency access accounts to reduce the risk of administrative lockout if Conditional Access policies or authentication services become unavailable.
+
+These accounts would be securely protected, appropriately excluded from policies that could cause lockout, and monitored for unexpected activity.
+
+### 5. Security Monitoring and Continuous Improvement
+
+I would regularly review sign-in logs, authentication activity, and Conditional Access results to identify unusual behavior or configuration issues.
+
+Policies and authentication requirements would be periodically reviewed and adjusted to maintain an effective Zero Trust security posture.
+
+### Lab Implementation vs. Production Deployment
+
+In this lab, enterprise test users and security groups were created, authentication methods were reviewed, and Conditional Access policies were configured.
+
+The Conditional Access policies remained in Report-Only mode and were not actively enforced.
+
+Pilot deployment, organization-wide MFA enforcement, emergency access procedures, and continuous operational monitoring are recommended production practices rather than completed lab implementations.
 
 ---
 
